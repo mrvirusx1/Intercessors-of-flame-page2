@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intercessors of Flame Ministries</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: url('https://files.catbox.moe/6gr8fj.jpg') no-repeat center/cover;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.7);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+h1 {
+  color: orange;
+  text-align: center;
+}
+
+.card {
+  background: rgba(0,0,0,0.6);
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 15px;
+}
+
+button {
+  background: orange;
+  border: none;
+  padding: 10px;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 10px;
+  border: none;
+}
+
+.whatsapp {
+  background: green;
+}
+
+.center {
+  text-align: center;
+}
+
+.live {
+  background: red;
+  padding: 5px 10px;
+  border-radius: 20px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {opacity: 1;}
+  50% {opacity: 0.5;}
+  100% {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<h1>🔥 Intercessors of Flame Ministries</h1>
+<p class="center">Led by Apostle Wabra</p>
+<p class="center" id="clock"></p>
+
+<div class="center">
+  <span class="live">🔴 LIVE AVAILABLE</span>
+</div>
+
+<!-- VISION -->
+<div class="card">
+<h2>Our Vision</h2>
+<p>To ignite the fire of God in all who are unafraid to stand in the gap and bring revival to the nation.</p>
+</div>
+
+<!-- MISSION -->
+<div class="card">
+<h2>Our Mission</h2>
+<p>To raise up an army of intercessors engulfed with the fire of the Holy Spirit to tear down the kingdom of darkness through prayer, deliverance and prophetic power.</p>
+</div>
+
+<!-- PRAYER -->
+<div class="card">
+<h2>Prayer Request</h2>
+<input id="name" placeholder="Your Name">
+<textarea id="message" placeholder="Prayer Request / Testimony"></textarea>
+<button onclick="sendPrayer()">Submit & Send</button>
+</div>
+
+<!-- LIVE STREAM -->
+<div class="card center">
+<h2>Live Streaming</h2>
+<iframe 
+src="https://www.facebook.com/plugins/page.php?href=https://www.facebook.com/profile.php?id=61563445660750"
+width="100%" height="300" style="border:none;">
+</iframe>
+</div>
+
+<!-- NOTIFY -->
+<div class="card">
+<h2>Notify Me When Live</h2>
+<input id="notify" placeholder="Your WhatsApp Number">
+<button class="whatsapp" onclick="notifyMe()">Notify Me</button>
+</div>
+
+<!-- CHAT -->
+<div class="card center">
+<h2>Live Chat</h2>
+<a href="https://wa.me/263778355604">
+<button class="whatsapp">Open WhatsApp</button>
+</a>
+</div>
+
+<!-- CONTACT -->
+<div class="card center">
+<p>📍 Mbizo Youth Center</p>
+<p>📞 +263 77 835 5604</p>
+</div>
+
+</div>
+
+<script>
+// CLOCK
+setInterval(() => {
+  const now = new Date();
+  document.getElementById("clock").innerHTML =
+    now.toDateString() + " | " + now.toLocaleTimeString();
+}, 1000);
+
+// SEND PRAYER
+function sendPrayer() {
+  let name = document.getElementById("name").value;
+  let message = document.getElementById("message").value;
+
+  if (!name || !message) {
+    alert("Fill all fields");
+    return;
+  }
+
+  let url = `https://wa.me/263778355604?text=Prayer Request from ${name}: ${message}`;
+  window.open(url, "_blank");
+}
+
+// NOTIFY
+function notifyMe() {
+  let num = document.getElementById("notify").value;
+
+  if (!num) {
+    alert("Enter number");
+    return;
+  }
+
+  let url = `https://wa.me/263778355604?text=Notify me when live: ${num}`;
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
